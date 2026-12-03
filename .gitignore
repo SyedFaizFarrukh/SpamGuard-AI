@@ -1,0 +1,37 @@
+# Local Python environments and caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Local IDE settings
+.idea/
+.vscode/
+.vs/
+*.code-workspace
+*.suo
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets.toml
+*.pem
+*.key
+
+# Raw dataset files
+/data/raw/
+
+# Generated model binaries
+*.joblib
+*.pkl
+*.pickle
