@@ -59,9 +59,8 @@ def make_cv_splits(targets):
     return tuple(splitter.split(np.zeros(len(targets)), targets))
 
 
-def compare_models(messages, targets):
-    """Return starting parameters, shared folds, per-fold metrics, and aggregate metrics."""
-    splits = make_cv_splits(targets)
+def describe_cv_splits(splits):
+    """Record fold sizes and fingerprints without publishing record positions."""
     fold_definitions = []
     for fold, (fit_indices, validation_indices) in enumerate(splits, start=1):
         # Positions are relative to train.csv. Store a fingerprint, without row-level output.
@@ -72,21 +71,32 @@ def compare_models(messages, targets):
             "validation_record_count": len(validation_indices),
             "indices_sha256": sha256(positions).hexdigest(),
         })
+    return fold_definitions
+
+
+def describe_pipeline(pipeline):
+    """Return JSON-compatible vectorizer and classifier settings."""
+    vectorizer = pipeline.named_steps["tfidf"]
+    classifier = pipeline.named_steps["classifier"]
+    vectorizer_parameters = vectorizer.get_params(deep=False)
+    vectorizer_parameters["dtype"] = np.dtype(vectorizer_parameters["dtype"]).name
+    vectorizer_parameters["ngram_range"] = list(vectorizer_parameters["ngram_range"])
+    return {
+        "tfidf": vectorizer_parameters,
+        "classifier": classifier.__class__.__name__,
+        "classifier_parameters": classifier.get_params(deep=False),
+    }
+
+
+def compare_models(messages, targets):
+    """Return starting parameters, shared folds, per-fold metrics, and aggregate metrics."""
+    splits = make_cv_splits(targets)
 
     parameters = {}
     fold_rows = []
     result_rows = []
     for model_id, pipeline in build_pipelines().items():
-        vectorizer = pipeline.named_steps["tfidf"]
-        classifier = pipeline.named_steps["classifier"]
-        vectorizer_parameters = vectorizer.get_params(deep=False)
-        vectorizer_parameters["dtype"] = np.dtype(vectorizer_parameters["dtype"]).name
-        vectorizer_parameters["ngram_range"] = list(vectorizer_parameters["ngram_range"])
-        parameters[model_id] = {
-            "tfidf": vectorizer_parameters,
-            "classifier": classifier.__class__.__name__,
-            "classifier_parameters": classifier.get_params(deep=False),
-        }
+        parameters[model_id] = describe_pipeline(pipeline)
         # cross_validate clones and fits the entire pipeline inside each fit fold.
         scores = cross_validate(pipeline, messages, targets, cv=splits, scoring=SCORING, error_score="raise")
         metric_values = {metric: scores[f"test_{metric}"] for metric in SCORING}
@@ -103,7 +113,7 @@ def compare_models(messages, targets):
 
     return {
         "starting_parameters": parameters,
-        "fold_definitions": fold_definitions,
+        "fold_definitions": describe_cv_splits(splits),
         "fold_results": fold_rows,
         "model_results": result_rows,
     }

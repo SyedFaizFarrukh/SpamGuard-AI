@@ -1,0 +1,263 @@
+{
+  "training_csv_sha256": "f1b17e44c6ec2ad0eece27084350abc9d434a4de75aaa88e72654956660bce2d",
+  "training": {
+    "record_count": 4136,
+    "class_counts": {
+      "ham": 3614,
+      "spam": 522
+    },
+    "class_percentages": {
+      "ham": 87.37911025145068,
+      "spam": 12.620889748549324
+    }
+  },
+  "cross_validation": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "fold_definitions": [
+    {
+      "fold": 1,
+      "fit_record_count": 3308,
+      "validation_record_count": 828,
+      "indices_sha256": "a6aa77afe0cb5dce31021e3f2e2f75c9c22611ded227d6713785dfd3f9fe3b20"
+    },
+    {
+      "fold": 2,
+      "fit_record_count": 3309,
+      "validation_record_count": 827,
+      "indices_sha256": "15164df35984d97e3c9c45c186b2192841d6d91e620b0d0616dc1ae849b18c76"
+    },
+    {
+      "fold": 3,
+      "fit_record_count": 3309,
+      "validation_record_count": 827,
+      "indices_sha256": "66b67f8f28dab6b25d9c422c08bd1cc0dacb5d2355be828fde9432dcbae31ace"
+    },
+    {
+      "fold": 4,
+      "fit_record_count": 3309,
+      "validation_record_count": 827,
+      "indices_sha256": "0125dc386feffaf02b5d3bdaf04cc2eacc7d2a313d7f07d0c610a65dca85c357"
+    },
+    {
+      "fold": 5,
+      "fit_record_count": 3309,
+      "validation_record_count": 827,
+      "indices_sha256": "6574417a4afd513a16b2b62e7f8bdf77a2907af29cf3b1c18a934819bd66884a"
+    }
+  ],
+  "selection_metric": "spam_f1",
+  "tie_break_rule": "Highest mean spam F1, then smaller maximum n-gram size, higher min_df, sublinear_tf=False, and stable model and grid order.",
+  "spam_positive_label": 1,
+  "zero_division": 0,
+  "standard_deviation_ddof": 0,
+  "n_jobs": 1,
+  "candidate_counts": {
+    "multinomial_nb": 32,
+    "logistic_regression": 48,
+    "linear_svc": 48
+  },
+  "candidate_count": 128,
+  "cv_fit_count": 640,
+  "scikit_learn_version": "1.9.1",
+  "parameter_grids": {
+    "multinomial_nb": {
+      "tfidf__ngram_range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tfidf__min_df": [
+        1,
+        2
+      ],
+      "tfidf__sublinear_tf": [
+        false,
+        true
+      ],
+      "classifier__alpha": [
+        0.01,
+        0.1,
+        0.5,
+        1.0
+      ]
+    },
+    "logistic_regression": {
+      "tfidf__ngram_range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tfidf__min_df": [
+        1,
+        2
+      ],
+      "tfidf__sublinear_tf": [
+        false,
+        true
+      ],
+      "classifier__C": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "classifier__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "linear_svc": {
+      "tfidf__ngram_range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tfidf__min_df": [
+        1,
+        2
+      ],
+      "tfidf__sublinear_tf": [
+        false,
+        true
+      ],
+      "classifier__C": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "classifier__class_weight": [
+        null,
+        "balanced"
+      ]
+    }
+  },
+  "best_model_comparison": [
+    {
+      "model_id": "multinomial_nb",
+      "candidate": 4,
+      "overall_rank": 23,
+      "parameters": {
+        "classifier__alpha": 0.01,
+        "tfidf__min_df": 1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "initial_accuracy_mean": 0.9499520997260337,
+      "tuned_accuracy_mean": 0.9862175723907495,
+      "initial_accuracy_std": 0.006467435811657434,
+      "tuned_accuracy_std": 0.004500583645673165,
+      "initial_spam_precision_mean": 1.0,
+      "tuned_spam_precision_mean": 0.9737230751538153,
+      "initial_spam_precision_std": 0.0,
+      "tuned_spam_precision_std": 0.020330666922015326,
+      "initial_spam_recall_mean": 0.6034065934065934,
+      "tuned_spam_recall_mean": 0.9156410256410256,
+      "initial_spam_recall_std": 0.05169646785814583,
+      "tuned_spam_recall_std": 0.0262439833556767,
+      "initial_spam_f1_mean": 0.7513429388511728,
+      "tuned_spam_f1_mean": 0.9435613849460243,
+      "initial_spam_f1_std": 0.040739171791824916,
+      "tuned_spam_f1_std": 0.019023974282883035,
+      "initial_balanced_accuracy_mean": 0.8017032967032968,
+      "tuned_balanced_accuracy_mean": 0.9560222576280438,
+      "initial_balanced_accuracy_std": 0.025848233929072928,
+      "tuned_balanced_accuracy_std": 0.01349227535539511,
+      "spam_f1_change_percentage_points": 19.22184460948515
+    },
+    {
+      "model_id": "logistic_regression",
+      "candidate": 48,
+      "overall_rank": 4,
+      "parameters": {
+        "classifier__C": 10.0,
+        "classifier__class_weight": "balanced",
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "initial_accuracy_mean": 0.9646995426107985,
+      "tuned_accuracy_mean": 0.9876691843517982,
+      "initial_accuracy_std": 0.0059470589416228264,
+      "tuned_accuracy_std": 0.004419913826469543,
+      "initial_spam_precision_mean": 0.9950308641975308,
+      "tuned_spam_precision_mean": 0.9590754986191161,
+      "initial_spam_precision_std": 0.006086119242324616,
+      "tuned_spam_precision_std": 0.016907129190581772,
+      "initial_spam_recall_mean": 0.724010989010989,
+      "tuned_spam_recall_mean": 0.9424908424908425,
+      "initial_spam_recall_std": 0.050160063939190334,
+      "tuned_spam_recall_std": 0.021134293169094844,
+      "initial_spam_f1_mean": 0.83703146712236,
+      "tuned_spam_f1_mean": 0.9506627133204285,
+      "initial_spam_f1_std": 0.03407318792296725,
+      "tuned_spam_f1_std": 0.017958490319941556,
+      "initial_balanced_accuracy_mean": 0.8617286777639246,
+      "tuned_balanced_accuracy_mean": 0.9683398990866721,
+      "initial_balanced_accuracy_std": 0.02489880673727328,
+      "tuned_balanced_accuracy_std": 0.011474161080929315,
+      "spam_f1_change_percentage_points": 11.363124619806852
+    },
+    {
+      "model_id": "linear_svc",
+      "candidate": 31,
+      "overall_rank": 1,
+      "parameters": {
+        "classifier__C": 1.0,
+        "classifier__class_weight": "balanced",
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": false
+      },
+      "initial_accuracy_mean": 0.985734772678151,
+      "tuned_accuracy_mean": 0.9881522761392378,
+      "initial_accuracy_std": 0.003455042716063675,
+      "tuned_accuracy_std": 0.003855585094325486,
+      "initial_spam_precision_mean": 0.9795375690729365,
+      "tuned_spam_precision_mean": 0.9665005699645821,
+      "initial_spam_precision_std": 0.008715506679791736,
+      "tuned_spam_precision_std": 0.013292985892449205,
+      "initial_spam_recall_mean": 0.9060256410256411,
+      "tuned_spam_recall_mean": 0.9386446886446886,
+      "initial_spam_recall_std": 0.03142343725407804,
+      "tuned_spam_recall_std": 0.023328545635632494,
+      "initial_spam_f1_mean": 0.940975408523222,
+      "tuned_spam_f1_mean": 0.9522508637655573,
+      "initial_spam_f1_std": 0.015479197798474661,
+      "tuned_spam_f1_std": 0.016092924187906674,
+      "initial_balanced_accuracy_mean": 0.9516291199423289,
+      "tuned_balanced_accuracy_mean": 0.9669700725093767,
+      "initial_balanced_accuracy_std": 0.015378950078461942,
+      "tuned_balanced_accuracy_std": 0.012049314974109665,
+      "spam_f1_change_percentage_points": 1.1275455242335308
+    }
+  ],
+  "selected_model_id": "linear_svc",
+  "selection_limitation": "Scores from the folds used to select parameters can be optimistic."
+}
