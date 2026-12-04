@@ -28,8 +28,9 @@ secrets.toml
 *.pem
 *.key
 
-# Raw dataset files
+# Dataset files containing original SMS text
 /data/raw/
+/data/processed/
 
 # Generated model binaries
 *.joblib

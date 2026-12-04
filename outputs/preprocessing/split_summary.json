@@ -1,0 +1,70 @@
+{
+  "raw_dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "original": {
+    "record_count": 5574,
+    "class_counts": {
+      "ham": 4827,
+      "spam": 747
+    },
+    "class_percentages": {
+      "ham": 86.59849300322928,
+      "spam": 13.40150699677072
+    }
+  },
+  "duplicates_removed": {
+    "total": 403,
+    "by_class": {
+      "ham": 309,
+      "spam": 94
+    }
+  },
+  "cleaned": {
+    "record_count": 5171,
+    "class_counts": {
+      "ham": 4518,
+      "spam": 653
+    },
+    "class_percentages": {
+      "ham": 87.37188164765035,
+      "spam": 12.628118352349642
+    }
+  },
+  "label_encoding": {
+    "ham": 0,
+    "spam": 1
+  },
+  "split_configuration": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "shuffle": true,
+    "stratify": "target"
+  },
+  "train": {
+    "record_count": 4136,
+    "class_counts": {
+      "ham": 3614,
+      "spam": 522
+    },
+    "class_percentages": {
+      "ham": 87.37911025145068,
+      "spam": 12.620889748549324
+    }
+  },
+  "test": {
+    "record_count": 1035,
+    "class_counts": {
+      "ham": 904,
+      "spam": 131
+    },
+    "class_percentages": {
+      "ham": 87.34299516908213,
+      "spam": 12.657004830917874
+    }
+  },
+  "overlapping_messages": 0,
+  "processed_csv_sha256": {
+    "cleaned.csv": "4eb712e9cea3b8cbed9c0c135f513a6099dc3927e9757d6687f2ef53ce2f228c",
+    "train.csv": "f1b17e44c6ec2ad0eece27084350abc9d434a4de75aaa88e72654956660bce2d",
+    "test.csv": "f379e751c7b9ba5bed57dff68dc007ae4fe7c02d09643ec5f43a95efbacfd745"
+  }
+}
