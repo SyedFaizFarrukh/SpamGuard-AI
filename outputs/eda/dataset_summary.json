@@ -1,0 +1,184 @@
+{
+  "total_record_count": 5574,
+  "columns": [
+    "label",
+    "message"
+  ],
+  "class_counts": {
+    "ham": 4827,
+    "spam": 747
+  },
+  "class_percentages": {
+    "ham": 86.59849300322928,
+    "spam": 13.40150699677072
+  },
+  "class_imbalance_ratio_ham_to_spam": 6.461847389558233,
+  "missing_values": {
+    "label": 0,
+    "message": 0
+  },
+  "blank_values": {
+    "label": 0,
+    "message": 0
+  },
+  "malformed_records": 0,
+  "unexpected_label_count": 0,
+  "duplicate_counts": {
+    "redundant_exact_records": 403,
+    "distinct_repeated_pairs": 281,
+    "records_in_repeated_pairs": 684
+  },
+  "conflicting_label_message_count": 0,
+  "unique_record_count": 5171,
+  "unique_record_class_counts": {
+    "ham": 4518,
+    "spam": 653
+  },
+  "character_length_by_class": {
+    "ham": {
+      "count": 4827.0,
+      "mean": 71.47192873420344,
+      "standard_deviation": 58.326643098497904,
+      "minimum": 2.0,
+      "q1": 33.0,
+      "median": 52.0,
+      "q3": 93.0,
+      "maximum": 910.0
+    },
+    "spam": {
+      "count": 747.0,
+      "mean": 138.6760374832664,
+      "standard_deviation": 28.871249766814547,
+      "minimum": 13.0,
+      "q1": 133.0,
+      "median": 149.0,
+      "q3": 157.0,
+      "maximum": 223.0
+    }
+  },
+  "word_count_by_class": {
+    "ham": {
+      "count": 4827.0,
+      "mean": 14.304122643463849,
+      "standard_deviation": 11.501630976430468,
+      "minimum": 1.0,
+      "q1": 7.0,
+      "median": 11.0,
+      "q3": 19.0,
+      "maximum": 171.0
+    },
+    "spam": {
+      "count": 747.0,
+      "mean": 23.91164658634538,
+      "standard_deviation": 5.780174199196308,
+      "minimum": 2.0,
+      "q1": 22.0,
+      "median": 25.0,
+      "q3": 28.0,
+      "maximum": 35.0
+    }
+  },
+  "frequent_tokens_by_class": {
+    "ham": [
+      {
+        "token": "know",
+        "count": 237
+      },
+      {
+        "token": "got",
+        "count": 233
+      },
+      {
+        "token": "like",
+        "count": 233
+      },
+      {
+        "token": "good",
+        "count": 231
+      },
+      {
+        "token": "come",
+        "count": 230
+      },
+      {
+        "token": "day",
+        "count": 210
+      },
+      {
+        "token": "time",
+        "count": 199
+      },
+      {
+        "token": "love",
+        "count": 198
+      },
+      {
+        "token": "want",
+        "count": 165
+      },
+      {
+        "token": "home",
+        "count": 161
+      },
+      {
+        "token": "need",
+        "count": 157
+      },
+      {
+        "token": "sorry",
+        "count": 157
+      }
+    ],
+    "spam": [
+      {
+        "token": "free",
+        "count": 222
+      },
+      {
+        "token": "mobile",
+        "count": 127
+      },
+      {
+        "token": "stop",
+        "count": 123
+      },
+      {
+        "token": "text",
+        "count": 123
+      },
+      {
+        "token": "claim",
+        "count": 113
+      },
+      {
+        "token": "reply",
+        "count": 104
+      },
+      {
+        "token": "prize",
+        "count": 92
+      },
+      {
+        "token": "cash",
+        "count": 76
+      },
+      {
+        "token": "send",
+        "count": 71
+      },
+      {
+        "token": "win",
+        "count": 60
+      },
+      {
+        "token": "contact",
+        "count": 56
+      },
+      {
+        "token": "service",
+        "count": 56
+      }
+    ]
+  },
+  "original_dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d"
+}
