@@ -1,0 +1,21 @@
+[theme]
+base = "dark"
+primaryColor = "#107762"
+backgroundColor = "#0B1422"
+secondaryBackgroundColor = "#142235"
+textColor = "#F1F5F8"
+borderColor = "#314258"
+showWidgetBorder = true
+baseRadius = "0.65rem"
+font = "sans-serif"
+
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"

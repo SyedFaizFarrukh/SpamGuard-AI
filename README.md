@@ -2,9 +2,9 @@
 
 SpamGuard AI is a university semester project. Dataset acquisition, preprocessing, model selection, held-out evaluation, robustness diagnostics, and local prediction are implemented.
 
-## Planned functionality
+## Streamlit application
 
-- Use the trained pipeline in a Streamlit app.
+See the [application guide](docs/application.md) for setup, launch, and system tests. ChatGPT and Codex assisted with the application and its verification.
 
 ## Environment setup
 
