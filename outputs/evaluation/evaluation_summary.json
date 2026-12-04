@@ -1,0 +1,295 @@
+{
+  "selected_model_id": "linear_svc",
+  "selection_criterion": {
+    "metric": "spam_f1",
+    "source": "training_cross_validation",
+    "mean_spam_f1": 0.9522508637655573
+  },
+  "training_cv_configuration": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "partition_sha256": {
+    "train.csv": "f1b17e44c6ec2ad0eece27084350abc9d434a4de75aaa88e72654956660bce2d",
+    "test.csv": "f379e751c7b9ba5bed57dff68dc007ae4fe7c02d09643ec5f43a95efbacfd745"
+  },
+  "training": {
+    "record_count": 4136,
+    "class_counts": {
+      "ham": 3614,
+      "spam": 522
+    },
+    "class_percentages": {
+      "ham": 87.37911025145068,
+      "spam": 12.620889748549324
+    }
+  },
+  "test": {
+    "record_count": 1035,
+    "class_counts": {
+      "ham": 904,
+      "spam": 131
+    },
+    "class_percentages": {
+      "ham": 87.34299516908213,
+      "spam": 12.657004830917874
+    }
+  },
+  "label_encoding": {
+    "ham": 0,
+    "spam": 1
+  },
+  "model_parameters": {
+    "dummy_most_frequent": {
+      "tfidf": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "float64",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      },
+      "classifier": "DummyClassifier",
+      "classifier_parameters": {
+        "constant": null,
+        "random_state": null,
+        "strategy": "most_frequent"
+      }
+    },
+    "multinomial_nb": {
+      "tfidf": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "float64",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": true,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      },
+      "classifier": "MultinomialNB",
+      "classifier_parameters": {
+        "alpha": 0.01,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      }
+    },
+    "logistic_regression": {
+      "tfidf": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "float64",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 2,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": true,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      },
+      "classifier": "LogisticRegression",
+      "classifier_parameters": {
+        "C": 10.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "liblinear",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "linear_svc": {
+      "tfidf": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "float64",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 2,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      },
+      "classifier": "LinearSVC",
+      "classifier_parameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 5000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+      }
+    }
+  },
+  "test_metrics": [
+    {
+      "model_id": "dummy_most_frequent",
+      "score_method": "predict_proba",
+      "accuracy": 0.8734299516908213,
+      "spam_precision": 0.0,
+      "spam_recall": 0.0,
+      "spam_f1": 0.0,
+      "balanced_accuracy": 0.5,
+      "ham_recall": 1.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.12657004830917876,
+      "tn": 904,
+      "fp": 0,
+      "fn": 131,
+      "tp": 0
+    },
+    {
+      "model_id": "multinomial_nb",
+      "score_method": "predict_proba",
+      "accuracy": 0.9874396135265701,
+      "spam_precision": 0.9682539682539683,
+      "spam_recall": 0.9312977099236641,
+      "spam_f1": 0.9494163424124513,
+      "balanced_accuracy": 0.963436465581301,
+      "ham_recall": 0.995575221238938,
+      "roc_auc": 0.9929406201445652,
+      "average_precision": 0.9767274512693611,
+      "tn": 900,
+      "fp": 4,
+      "fn": 9,
+      "tp": 122
+    },
+    {
+      "model_id": "logistic_regression",
+      "score_method": "predict_proba",
+      "accuracy": 0.9816425120772947,
+      "spam_precision": 0.9375,
+      "spam_recall": 0.916030534351145,
+      "spam_f1": 0.9266409266409267,
+      "balanced_accuracy": 0.9535904884145106,
+      "ham_recall": 0.9911504424778761,
+      "roc_auc": 0.9904960143214214,
+      "average_precision": 0.9695578149953498,
+      "tn": 896,
+      "fp": 8,
+      "fn": 11,
+      "tp": 120
+    },
+    {
+      "model_id": "linear_svc",
+      "score_method": "decision_function",
+      "accuracy": 0.9845410628019323,
+      "spam_precision": 0.967479674796748,
+      "spam_recall": 0.9083969465648855,
+      "spam_f1": 0.937007874015748,
+      "balanced_accuracy": 0.9519860839019118,
+      "ham_recall": 0.995575221238938,
+      "roc_auc": 0.9898373640478282,
+      "average_precision": 0.9701635923632511,
+      "tn": 900,
+      "fp": 4,
+      "fn": 12,
+      "tp": 119
+    }
+  ],
+  "cv_vs_test_spam_f1": [
+    {
+      "model_id": "dummy_most_frequent",
+      "training_cv_f1": 0.0,
+      "test_f1": 0.0,
+      "test_minus_cv_percentage_points": 0.0
+    },
+    {
+      "model_id": "multinomial_nb",
+      "training_cv_f1": 0.9435613849460243,
+      "test_f1": 0.9494163424124513,
+      "test_minus_cv_percentage_points": 0.5854957466427058
+    },
+    {
+      "model_id": "logistic_regression",
+      "training_cv_f1": 0.9506627133204285,
+      "test_f1": 0.9266409266409267,
+      "test_minus_cv_percentage_points": -2.4021786679501833
+    },
+    {
+      "model_id": "linear_svc",
+      "training_cv_f1": 0.9522508637655573,
+      "test_f1": 0.937007874015748,
+      "test_minus_cv_percentage_points": -1.524298974980931
+    }
+  ]
+}
