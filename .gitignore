@@ -12,6 +12,11 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Local verification and submission files
+/.verification/
+*.log
+*.zip
+
 # Local IDE settings
 .idea/
 .vscode/

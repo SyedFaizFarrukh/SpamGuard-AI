@@ -1,127 +1,118 @@
-# Intelligent SMS Spam Detection Using Machine Learning and NLP
+# SpamGuard AI
+## Intelligent SMS Spam Detection Using Machine Learning and NLP
 
-SpamGuard AI is a university semester project. Dataset acquisition, preprocessing, model selection, held-out evaluation, robustness diagnostics, and local prediction are implemented.
+SpamGuard AI is a local university project that classifies SMS messages with a frozen TF-IDF and Linear SVM pipeline. The Streamlit app supports single-message and batch scanning with signed decision margins, a performance dashboard, and diagnostics for text perturbations and overlapping templates.
 
-## Streamlit application
+## Quick start
 
-See the [application guide](docs/application.md) for setup, launch, and system tests. ChatGPT and Codex assisted with the application and its verification.
+Use Python 3.12.10 and run from the repository root. Dependency installation and the first official dataset download require internet access. Subsequent setup can reuse the verified local dataset, and inference runs offline.
 
-## Environment setup
-
-Use Python 3.12.10 and run these commands in PowerShell from the project root. For a fresh setup, create the virtual environment and install the pinned dependencies.
+**Windows PowerShell**
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m scripts.setup_project
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-For the existing environment, verify the interpreter and installed dependencies directly.
+**Linux or macOS**
 
-```powershell
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -m pip check
+Use an installed Python 3.12 interpreter with venv support.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m scripts.setup_project
+.venv/bin/python -m streamlit run app.py
 ```
 
-## Dataset acquisition
+Open [http://127.0.0.1:8501](http://127.0.0.1:8501). The setup command checks installed runtime dependencies, acquires or verifies the UCI data, rebuilds the existing split, and generates and checks the frozen model artifact. It uses the current interpreter for each step. Hyperparameter search and the Streamlit launch are separate commands.
 
-From the project root, run the downloader in PowerShell.
+## Architecture and stack
 
-```powershell
-.\.venv\Scripts\python.exe .\src\download_data.py
-```
-
-The script retrieves the original UCI dataset and documentation into `data/raw/` and prints verification statistics. Rerunning the script checks the files locally when both match the verified UCI originals. See [dataset documentation](data/README.md) for the citation, license, and manual download steps.
-
-## Exploratory data analysis
-
-See the [EDA notebook instructions](notebooks/README.md) for how to run the descriptive analysis and regenerate its outputs.
-
-## Preprocessing and tests
-
-After acquiring the original dataset, run these commands in PowerShell from the project root.
-
-```powershell
-.\.venv\Scripts\python.exe -m src.preprocessing
-.\.venv\Scripts\python.exe -m pytest
-```
-
-Preprocessing validates the local UCI file, keeps the first occurrence of each exact label/message pair, and encodes ham as `0` and spam as `1` in the `target` column. It writes `cleaned.csv`, `train.csv`, and `test.csv` under `data/processed/`. The CSVs contain original SMS text and are ignored by Git. The aggregate summary and checksums are in `outputs/preprocessing/split_summary.json`.
-
-The split is stratified on `target`, with shuffling, a 20% test share, and seed 42. Reserve `test.csv` for final evaluation. Use `train.csv` for feature selection, tuning, and model selection. The pytest suite includes an integration check that runs when the official dataset is available locally.
-
-## Initial training comparison
-
-After preprocessing, run the comparison in PowerShell from the project root.
-
-```powershell
-.\.venv\Scripts\python.exe -m src.train
-```
-
-The comparison reads `data/processed/train.csv` and uses the same five stratified folds for all models, with shuffling and seed 42. The majority-class dummy provides a reference for class imbalance. Multinomial Naive Bayes uses nonnegative term weights, logistic regression learns a linear decision boundary with probability estimates, and Linear SVM learns a margin-based linear boundary.
-
-Every pipeline fits its own TF-IDF vectorizer on the fit portion of each fold. The shared initial settings are lowercase word unigrams, `min_df=1`, smoothed IDF, and L2 normalization. The default word tokenizer keeps runs of at least two Unicode word characters, including digits and underscores. It treats punctuation as a separator, drops one-character tokens, and may split URLs and contractions. The original message text is passed directly to the pipeline.
-
-The three files under `outputs/training/` record per-fold metrics, means, population standard deviations, initial parameters, shared fold fingerprints, and the input CSV checksum. This comparison uses fixed starting parameters and supplies the reference results for tuning.
-
-## Hyperparameter tuning and model selection
-
-After running the initial comparison, run tuning from the project root in PowerShell.
-
-```powershell
-.\.venv\Scripts\python.exe -m src.tune
-```
-
-GridSearchCV evaluates Multinomial Naive Bayes, Logistic Regression, and Linear SVM on the same five shuffled stratified training folds, with seed 42 and one worker. The initial and tuning reports use the same training CSV checksum and fold fingerprints. Each candidate fits TF-IDF within its fold.
-
-| Settings | Values |
+| Layer | Implementation |
 | --- | --- |
-| TF-IDF for all models | Word unigrams or unigrams plus bigrams, `min_df` 1 or 2, sublinear TF off or on |
-| Multinomial Naive Bayes | `alpha` of 0.01, 0.1, 0.5, or 1.0 |
-| Logistic Regression and Linear SVM | `C` of 0.1, 1.0, or 10.0, and `class_weight` of `None` or `balanced` |
+| Dataset and preprocessing | Standard-library acquisition and SHA-256 verification, then pandas validation and exact deduplication |
+| Experiments | scikit-learn pipelines, stratified cross-validation, GridSearchCV, and held-out evaluation |
+| Analysis | Jupyter, Matplotlib, and Seaborn for EDA and generated figures |
+| Inference | A locally generated Joblib pipeline, reusable functions in `src/predict.py`, and a Streamlit interface |
+| Verification | pytest and Streamlit AppTest, including tests against the real local artifact |
 
-The 128 candidates require 640 cross-validation fits. The highest mean spam F1 (positive label `1`, zero division set to `0`) determines the winner. Exact ties prefer the smaller maximum n-gram size, then higher `min_df`, then disabled sublinear TF, then stable model and grid order. Scores from folds used for model selection can be optimistic. See the [held-out evaluation instructions and results](outputs/evaluation/README.md).
+```text
+Official UCI files -> validated data -> frozen train/test split
+  train.csv -> TF-IDF + classifier selection -> frozen config -> local Joblib -> Streamlit
+  test.csv -> final metrics and diagnostics -> aggregate files -> Streamlit dashboard
+```
 
-| File in `outputs/tuning/` | Contents |
+## Dataset and experiments
+
+The SMS Spam Collection is UCI dataset 228. Cite Almeida, T., and Hidalgo, J. (2011), *SMS Spam Collection*, UCI Machine Learning Repository, licensed under CC BY 4.0. [UCI dataset](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) | [DOI 10.24432/C5CC84](https://doi.org/10.24432/C5CC84) | [License](https://creativecommons.org/licenses/by/4.0/) | [Dataset instructions](data/README.md)
+
+The loader splits each record at its first tab and preserves the original message text. Removing 403 exact label-message duplicate copies from 5,574 records left 5,171 messages. The stratified 80/20 split (seed 42) produced 4,136 training and 1,035 test records.
+
+The initial comparison used a most-frequent dummy, Multinomial Naive Bayes, Logistic Regression, and Linear SVM. Each pipeline fits its TF-IDF vocabulary and weights within its training fold. The three learned classifiers were tuned in 128 configurations across five shuffled stratified folds, for 640 grid-search fits. The comparison ranked candidates by mean spam F1. Exact ties preferred fewer n-gram orders, higher `min_df`, disabled sublinear TF, then stable candidate order. [Grid settings and candidates](outputs/tuning/tuning_summary.json) | [Initial CV results](outputs/training/baseline_cv_results.csv)
+
+### Final results
+
+| Classifier | Training CV spam F1 | Held-out accuracy | Held-out spam precision | Held-out spam recall | Held-out spam F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Majority baseline | 0.00% | 87.34% | 0.00% | 0.00% | 0.00% |
+| Multinomial Naive Bayes | 94.36% | 98.74% | 96.83% | 93.13% | 94.94% |
+| Logistic Regression | 95.07% | 98.16% | 93.75% | 91.60% | 92.66% |
+| **Linear SVM** | **95.23%** | **98.45%** | **96.75%** | **90.84%** | **93.70%** |
+
+Training CV uses tuned settings for the learned classifiers and the initial majority baseline. Linear SVM had the highest training CV spam F1 and was frozen before test evaluation. Multinomial Naive Bayes achieved the highest held-out F1. The selected model uses unigrams and bigrams, `min_df=2`, `C=1.0`, and balanced class weights, with 10,164 fitted features. On the held-out set it caught 119 of 131 spam messages and flagged 4 of 904 ham messages. [Frozen configuration](outputs/tuning/selected_model_config.json) | [All held-out metrics](outputs/evaluation/test_metrics.csv) | [Evaluation documentation](outputs/evaluation/README.md)
+
+![Training cross-validation and held-out spam F1 by classifier](outputs/evaluation/cv_vs_test_comparison.png)
+
+## Full experimental reproduction
+
+After installing the requirements, use the project environment's Python from the repository root. The commands below use an activated environment. Alternatively, replace `python` with the appropriate virtual-environment executable from Quick start.
+
+```text
+python -m src.download_data
+python -m nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
+python -m src.preprocessing
+python -m src.train
+python -m src.tune
+python -m src.evaluate
+python -m src.analyze_errors
+python -m src.serialize_model
+python -m pytest
+python -m pip check
+python -m streamlit run app.py
+```
+
+These commands regenerate notebook outputs, experiment reports, and the local model. Keep the original split and use training data for feature selection and tuning. EDA and the final diagnostic experiments are descriptive. [EDA instructions](notebooks/README.md) | [Robustness documentation](outputs/robustness/README.md) | [App instructions and tests](docs/application.md)
+
+To regenerate the model from the existing processed train split and frozen configuration, run `python -m src.serialize_model`. It writes the ignored `artifacts/spamguard_model.joblib` and checksummed `artifacts/model_metadata.json`. Load only locally generated or otherwise trusted Joblib artifacts because deserialization can execute code. The full tests exercise the official dataset and real artifact when both are present.
+
+## Limitations and privacy
+
+A positive margin favors spam and a negative margin favors ham. Probability estimates would require calibration. Use predictions to support human judgment. Legitimate messages with promotional or financial terms may be flagged, and spam phrased with unfamiliar vocabulary or in other languages may be missed. The multilingual challenge is a small illustrative set. The template check found 12 normalized signatures shared by the training and test sets with zero exact overlaps. That heuristic and the small diagnostic samples limit what these results establish about new messages.
+
+The app binds to loopback by default and performs inference locally. Scanner text stays in session memory and clears on reset or navigation. The app has no message logging, persistent history, remote inference, or message exports. The public repository includes aggregate results and authored synthetic examples. The raw dataset, processed CSVs, and generated Joblib binary are excluded.
+
+## Repository structure
+
+| Path | Contents |
 | --- | --- |
-| `grid_search_results.csv` | Parameters, model and overall ranks, and five metric means and population standard deviations for each candidate |
-| `best_model_comparison.csv` | Initial and best tuned metrics by classifier, with the F1 change in percentage points |
-| `tuning_summary.json` | Search settings, fold fingerprints, training checksum, candidate counts, and comparison |
-| `selected_model_config.json` | Selected identifier, parameter overrides, and effective settings for rebuilding the unfitted pipeline |
-| `tuning_comparison.png` | Initial versus tuned mean spam F1 |
+| `app.py`, `.streamlit/` | Local Streamlit app and configuration |
+| `src/`, `scripts/` | Pipeline, experiments, prediction, and quick setup |
+| `notebooks/`, `outputs/` | EDA notebook and saved aggregate results |
+| `data/`, `artifacts/` | Dataset instructions and model metadata, plus ignored local generated files |
+| `tests/`, `docs/` | Automated tests and technical guides |
+| `requirements.txt` | Dependency pins |
 
-## Robustness analysis and local model
+[Submission packaging instructions](docs/submission.md)
 
-From the project root in PowerShell, run the analysis and generate the local artifact.
+## Contributors and AI assistance
 
-```powershell
-.\.venv\Scripts\python.exe -m src.analyze_errors
-.\.venv\Scripts\python.exe -m src.serialize_model
-```
+| Contributor | Work recorded in the repository |
+| --- | --- |
+| SyedFaizFarrukh (project lead) | Foundation and acquisition, preprocessing, training and tuning, robustness, serialization, and prediction interface |
+| Aleeza Khan | Exploratory data analysis notebook and visualizations |
+| Maryam Anjum | Held-out evaluation and performance plots, Streamlit application, and system tests |
 
-The [robustness documentation](outputs/robustness/README.md) explains the error aggregates, controlled text changes, synthetic challenge, and template overlap check. Changes can alter meaning, and the challenge examples illustrate individual behaviors. Published results contain aggregates or authored synthetic examples.
-
-Serialization rebuilds the frozen Linear SVM and fits it on the original training partition. It writes the ignored binary `artifacts/spamguard_model.joblib` and `artifacts/model_metadata.json`. The metadata records the exact configuration, training and artifact hashes, library versions, vocabulary size, and reference held-out metrics. **Load Joblib artifacts only from trusted sources. Deserialization can execute code.**
-
-Use the Python functions for local inference. The example SMS is synthetic.
-
-```python
-from src.predict import load_model, predict_batch, predict_message
-
-model = load_model()
-result = predict_message(model, "The meeting starts after lunch.")
-results = predict_batch(model, ["Please bring the notes.", "Claim your free prize today!"])
-```
-
-Inputs must be nonblank strings of at most 4,096 Unicode characters. Each result contains `label` and `decision_score`. A positive margin points toward spam and a negative margin toward ham. The margin is uncalibrated. Inference works offline and does not store inputs. Unfamiliar vocabulary, language variation, and template overlap limit what the held-out results establish about new messages.
-
-## AI coding assistance
-
-ChatGPT and OpenAI Codex provided AI coding assistance during project planning and development. Codex helped verify the Python environment, prepare the initial structure and documentation, and implement and verify the dataset downloader. The group members are responsible for reviewing and understanding the implementation, making their own genuine GitHub contributions, and reporting results from actual experiments.
-
-Codex also assisted the project lead with the preprocessing code, tests, and verification.
-
-Codex assisted the project lead with the initial training pipelines, cross-validation, tests, and verification.
-
-Codex assisted the project lead with the grid search, model-selection reports, automated tests, and reproducibility checks.
-
-Codex assisted the project lead with failure analysis, robustness testing, serialization, and prediction verification.
+ChatGPT and Codex provided coding assistance with planning, source code, tests, documentation, and verification, including the final integration. Group members are responsible for reviewing and explaining the implementation and reporting results from actual experiments.

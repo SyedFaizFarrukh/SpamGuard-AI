@@ -5,12 +5,12 @@ The official project title is **Intelligent SMS Spam Detection Using Machine Lea
 ## Scope and academic requirements
 
 - Work exclusively in the SpamGuard-AI workspace. Leave LifeShift and unrelated projects untouched.
-- Wait for explicit instructions before starting each subsequent development stage. During the foundation stage, create only the agreed structure and documentation and verify the existing environment. Dataset downloads and model implementation belong to later stages.
+- Wait for explicit instructions before starting each subsequent development stage.
 - Wait for explicit authorization before initializing Git, creating commits, pushing changes, or creating a remote repository.
 - Disclose AI coding assistance in README.md. Do not generate, rewrite, or paraphrase the academic report.
 - All three group members must make genuine GitHub contributions and understand their implementation. Never fabricate experimental results or contribution histories.
 
-## Planned architecture
+## Project architecture
 
 | Location | Responsibility |
 | --- | --- |
@@ -21,7 +21,7 @@ The official project title is **Intelligent SMS Spam Detection Using Machine Lea
 | `outputs/` | Generated metrics, plots, confusion matrices, and analysis outputs |
 | `tests/` | Automated tests for data handling and prediction behavior |
 
-Build a simple, professional Streamlit interface that uses the saved pipeline for prediction. Keep reusable logic in `src/` and call it from notebooks, tests, and the app as needed.
+The Streamlit interface uses the saved pipeline for prediction. Keep reusable logic in `src/` and call it from notebooks, tests, and the app as needed.
 
 ## Data and evaluation
 
