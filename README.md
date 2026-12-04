@@ -1,11 +1,10 @@
 # Intelligent SMS Spam Detection Using Machine Learning and NLP
 
-SpamGuard AI is a university semester project. Dataset acquisition, verification, exploratory analysis, preprocessing, initial model comparison, and training-only model selection are implemented.
+SpamGuard AI is a university semester project. Dataset acquisition, preprocessing, model selection, held-out evaluation, robustness diagnostics, and local prediction are implemented.
 
 ## Planned functionality
 
-- Evaluate the selected pipeline on the held-out test set using accuracy, precision, recall, F1-score, and confusion matrices. Examine classification errors and robustness.
-- Save the trained pipeline with joblib and use it in a Streamlit app.
+- Use the trained pipeline in a Streamlit app.
 
 ## Environment setup
 
@@ -80,7 +79,7 @@ GridSearchCV evaluates Multinomial Naive Bayes, Logistic Regression, and Linear 
 | Multinomial Naive Bayes | `alpha` of 0.01, 0.1, 0.5, or 1.0 |
 | Logistic Regression and Linear SVM | `C` of 0.1, 1.0, or 10.0, and `class_weight` of `None` or `balanced` |
 
-The 128 candidates require 640 cross-validation fits. The highest mean spam F1 (positive label `1`, zero division set to `0`) determines the winner. Exact ties prefer the smaller maximum n-gram size, then higher `min_df`, then disabled sublinear TF, then stable model and grid order. Scores from folds used for model selection can be optimistic. Final held-out evaluation is pending.
+The 128 candidates require 640 cross-validation fits. The highest mean spam F1 (positive label `1`, zero division set to `0`) determines the winner. Exact ties prefer the smaller maximum n-gram size, then higher `min_df`, then disabled sublinear TF, then stable model and grid order. Scores from folds used for model selection can be optimistic. See the [held-out evaluation instructions and results](outputs/evaluation/README.md).
 
 | File in `outputs/tuning/` | Contents |
 | --- | --- |
@@ -89,6 +88,31 @@ The 128 candidates require 640 cross-validation fits. The highest mean spam F1 (
 | `tuning_summary.json` | Search settings, fold fingerprints, training checksum, candidate counts, and comparison |
 | `selected_model_config.json` | Selected identifier, parameter overrides, and effective settings for rebuilding the unfitted pipeline |
 | `tuning_comparison.png` | Initial versus tuned mean spam F1 |
+
+## Robustness analysis and local model
+
+From the project root in PowerShell, run the analysis and generate the local artifact.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.analyze_errors
+.\.venv\Scripts\python.exe -m src.serialize_model
+```
+
+The [robustness documentation](outputs/robustness/README.md) explains the error aggregates, controlled text changes, synthetic challenge, and template overlap check. Changes can alter meaning, and the challenge examples illustrate individual behaviors. Published results contain aggregates or authored synthetic examples.
+
+Serialization rebuilds the frozen Linear SVM and fits it on the original training partition. It writes the ignored binary `artifacts/spamguard_model.joblib` and `artifacts/model_metadata.json`. The metadata records the exact configuration, training and artifact hashes, library versions, vocabulary size, and reference held-out metrics. **Load Joblib artifacts only from trusted sources. Deserialization can execute code.**
+
+Use the Python functions for local inference. The example SMS is synthetic.
+
+```python
+from src.predict import load_model, predict_batch, predict_message
+
+model = load_model()
+result = predict_message(model, "The meeting starts after lunch.")
+results = predict_batch(model, ["Please bring the notes.", "Claim your free prize today!"])
+```
+
+Inputs must be nonblank strings of at most 4,096 Unicode characters. Each result contains `label` and `decision_score`. A positive margin points toward spam and a negative margin toward ham. The margin is uncalibrated. Inference works offline and does not store inputs. Unfamiliar vocabulary, language variation, and template overlap limit what the held-out results establish about new messages.
 
 ## AI coding assistance
 
@@ -99,3 +123,5 @@ Codex also assisted the project lead with the preprocessing code, tests, and ver
 Codex assisted the project lead with the initial training pipelines, cross-validation, tests, and verification.
 
 Codex assisted the project lead with the grid search, model-selection reports, automated tests, and reproducibility checks.
+
+Codex assisted the project lead with failure analysis, robustness testing, serialization, and prediction verification.

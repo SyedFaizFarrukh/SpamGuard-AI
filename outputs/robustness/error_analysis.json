@@ -1,0 +1,124 @@
+{
+  "model_id": "linear_svc",
+  "frozen_configuration_sha256": "4662167fdc053ed5bc9d6d0976024fccdd982f5776fdbf51b81f51400d2d84c1",
+  "partition_sha256": {
+    "train.csv": "f1b17e44c6ec2ad0eece27084350abc9d434a4de75aaa88e72654956660bce2d",
+    "test.csv": "f379e751c7b9ba5bed57dff68dc007ae4fe7c02d09643ec5f43a95efbacfd745"
+  },
+  "official_metrics_reproduced": true,
+  "held_out_metrics": {
+    "accuracy": 0.9845410628019323,
+    "spam_precision": 0.967479674796748,
+    "spam_recall": 0.9083969465648855,
+    "spam_f1": 0.937007874015748,
+    "balanced_accuracy": 0.9519860839019118,
+    "ham_recall": 0.995575221238938,
+    "roc_auc": 0.9898373640478282,
+    "average_precision": 0.9701635923632511,
+    "tn": 900,
+    "fp": 4,
+    "fn": 12,
+    "tp": 119
+  },
+  "confusion_label_order": [
+    0,
+    1
+  ],
+  "confusion_matrix": [
+    [
+      900,
+      4
+    ],
+    [
+      12,
+      119
+    ]
+  ],
+  "characteristics": [
+    {
+      "category": "true_negative",
+      "count": 900,
+      "characters_mean": 70.52777777777777,
+      "characters_median": 52.0,
+      "words_mean": 14.198888888888888,
+      "words_median": 11.0,
+      "punctuation_per_100_chars_mean": 6.086630340338372,
+      "punctuation_per_100_chars_median": 4.587155963302752,
+      "margin_mean": -1.0469107212187485,
+      "margin_median": -1.063454545476652,
+      "out_of_vocabulary_share_mean": 0.3661191368241929,
+      "out_of_vocabulary_share_median": 0.36363636363636365,
+      "messages_with_analyzed_features": 898,
+      "has_digit_count": 125,
+      "has_digit_percentage": 13.88888888888889,
+      "has_url_count": 1,
+      "has_url_percentage": 0.1111111111111111,
+      "has_currency_count": 3,
+      "has_currency_percentage": 0.3333333333333333
+    },
+    {
+      "category": "false_positive",
+      "count": 4,
+      "characters_mean": 88.5,
+      "characters_median": 84.0,
+      "words_mean": 15.25,
+      "words_median": 16.0,
+      "punctuation_per_100_chars_mean": 3.527707076854977,
+      "punctuation_per_100_chars_median": 3.023156089193825,
+      "margin_mean": 0.21701851229230712,
+      "margin_median": 0.18444672379389937,
+      "out_of_vocabulary_share_mean": 0.44223981527296713,
+      "out_of_vocabulary_share_median": 0.40930232558139534,
+      "messages_with_analyzed_features": 4,
+      "has_digit_count": 0,
+      "has_digit_percentage": 0.0,
+      "has_url_count": 1,
+      "has_url_percentage": 25.0,
+      "has_currency_count": 0,
+      "has_currency_percentage": 0.0
+    },
+    {
+      "category": "false_negative",
+      "count": 12,
+      "characters_mean": 102.08333333333333,
+      "characters_median": 87.0,
+      "words_mean": 19.5,
+      "words_median": 17.5,
+      "punctuation_per_100_chars_mean": 3.264358921043668,
+      "punctuation_per_100_chars_median": 3.2489451476793247,
+      "margin_mean": -0.5273132444992181,
+      "margin_median": -0.48101443559223767,
+      "out_of_vocabulary_share_mean": 0.5927812714179698,
+      "out_of_vocabulary_share_median": 0.6017939090529829,
+      "messages_with_analyzed_features": 12,
+      "has_digit_count": 9,
+      "has_digit_percentage": 75.0,
+      "has_url_count": 0,
+      "has_url_percentage": 0.0,
+      "has_currency_count": 2,
+      "has_currency_percentage": 16.666666666666668
+    },
+    {
+      "category": "true_positive",
+      "count": 119,
+      "characters_mean": 141.16806722689077,
+      "characters_median": 150.0,
+      "words_mean": 24.386554621848738,
+      "words_median": 25.0,
+      "punctuation_per_100_chars_mean": 3.3952659916831007,
+      "punctuation_per_100_chars_median": 2.857142857142857,
+      "margin_mean": 1.0240281053732665,
+      "margin_median": 1.060919119789153,
+      "out_of_vocabulary_share_mean": 0.32057635811135804,
+      "out_of_vocabulary_share_median": 0.3333333333333333,
+      "messages_with_analyzed_features": 119,
+      "has_digit_count": 116,
+      "has_digit_percentage": 97.47899159663865,
+      "has_url_count": 15,
+      "has_url_percentage": 12.605042016806722,
+      "has_currency_count": 36,
+      "has_currency_percentage": 30.252100840336134
+    }
+  ],
+  "limitation": "Descriptive associations do not establish causes of individual errors."
+}

@@ -1,0 +1,9 @@
+{
+  "method": "Unicode casefold; replace each digit run with {digits}; collapse whitespace.",
+  "exact_shared_messages": 0,
+  "shared_normalized_signatures": 12,
+  "training_messages_with_shared_signature": 14,
+  "test_messages_with_shared_signature": 12,
+  "test_messages_with_nonexact_normalized_match": 12,
+  "limitation": "Matches can be coincidental and the heuristic misses other near duplicates."
+}

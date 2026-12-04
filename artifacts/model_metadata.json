@@ -1,0 +1,104 @@
+{
+  "model_id": "linear_svc",
+  "selected_parameter_overrides": {
+    "classifier__C": 1.0,
+    "classifier__class_weight": "balanced",
+    "tfidf__min_df": 2,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ],
+    "tfidf__sublinear_tf": false
+  },
+  "effective_pipeline_parameters": {
+    "tfidf": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "float64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": false,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "classifier": "LinearSVC",
+    "classifier_parameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": "auto",
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "loss": "squared_hinge",
+      "max_iter": 5000,
+      "multi_class": "ovr",
+      "penalty": "l2",
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    }
+  },
+  "label_encoding": {
+    "ham": 0,
+    "spam": 1
+  },
+  "training": {
+    "record_count": 4136,
+    "class_counts": {
+      "ham": 3614,
+      "spam": 522
+    },
+    "class_percentages": {
+      "ham": 87.37911025145068,
+      "spam": 12.620889748549324
+    }
+  },
+  "training_csv_sha256": "f1b17e44c6ec2ad0eece27084350abc9d434a4de75aaa88e72654956660bce2d",
+  "frozen_configuration_sha256": "4662167fdc053ed5bc9d6d0976024fccdd982f5776fdbf51b81f51400d2d84c1",
+  "model_artifact_sha256": "faab8c98339b09cda433f10ad0f8eab0453c76ba793c8433c1deb892e00bbc17",
+  "feature_vocabulary_size": 10164,
+  "versions": {
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2"
+  },
+  "selection_criterion": {
+    "metric": "spam_f1",
+    "source": "training_cross_validation",
+    "mean_spam_f1": 0.9522508637655573
+  },
+  "reference_held_out_metrics": {
+    "model_id": "linear_svc",
+    "score_method": "decision_function",
+    "accuracy": 0.9845410628019323,
+    "spam_precision": 0.967479674796748,
+    "spam_recall": 0.9083969465648855,
+    "spam_f1": 0.937007874015748,
+    "balanced_accuracy": 0.9519860839019118,
+    "ham_recall": 0.995575221238938,
+    "roc_auc": 0.9898373640478282,
+    "average_precision": 0.9701635923632511,
+    "tn": 900,
+    "fp": 4,
+    "fn": 12,
+    "tp": 119
+  }
+}

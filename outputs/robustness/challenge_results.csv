@@ -1,0 +1,9 @@
+example_type,category,message,expected_label,predicted_label,decision_margin
+illustrative_synthetic,ham_with_spam_terms,Please check whether the library free prize display needs a new label.,ham,ham,-0.21166091999858772
+illustrative_synthetic,ham_with_spam_terms,The rehearsal offer includes free tea for our volunteers.,ham,spam,0.22352810665129852
+illustrative_synthetic,unusual_spam_vocabulary,Release a velvet parcel of unexpected riches by sending a handling payment.,spam,ham,-0.3735086610740561
+illustrative_synthetic,unusual_spam_vocabulary,Your moonstone stipend awaits. Open the private cabinet and submit a service fee.,spam,spam,0.18943029025559388
+illustrative_synthetic,roman_urdu,"Kal shaam chai pe milna hai, ghar se nikal kar bata dena.",ham,ham,-0.8934488931121916
+illustrative_synthetic,roman_urdu,"Aap ka inaam tayyar hai, raqam lene ke liye abhi jawab bhejein.",spam,ham,-0.8741152607214797
+illustrative_synthetic,mixed_language,"Team meeting kal subah hai, please apni notes saath lana.",ham,ham,-0.5550894378141034
+illustrative_synthetic,mixed_language,Aap ka voucher is ready. Send a processing fee to unlock it.,spam,ham,-0.08993155972375544
