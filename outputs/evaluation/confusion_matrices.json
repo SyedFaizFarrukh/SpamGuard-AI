@@ -1,0 +1,52 @@
+{
+  "label_order": [
+    0,
+    1
+  ],
+  "label_names": [
+    "ham",
+    "spam"
+  ],
+  "matrices": {
+    "dummy_most_frequent": [
+      [
+        904,
+        0
+      ],
+      [
+        131,
+        0
+      ]
+    ],
+    "multinomial_nb": [
+      [
+        900,
+        4
+      ],
+      [
+        9,
+        122
+      ]
+    ],
+    "logistic_regression": [
+      [
+        896,
+        8
+      ],
+      [
+        11,
+        120
+      ]
+    ],
+    "linear_svc": [
+      [
+        900,
+        4
+      ],
+      [
+        12,
+        119
+      ]
+    ]
+  }
+}
